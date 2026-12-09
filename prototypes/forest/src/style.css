@@ -219,10 +219,7 @@ html[data-theme='light'] { scrollbar-color: #879a7d #dce3d4; }
 .page p { margin: 14px 0 0; font-size: 15px; line-height: 1.72; color: color-mix(in srgb, var(--ink) 76%, transparent); }
 .page .lede { margin-top: 6px; font-style: italic; color: var(--ink); }
 .page ul { list-style: none; margin: 0; padding: 0; }
-.links { display: flex; flex-wrap: wrap; }
-.links li + li::before { content: '·'; padding: 0 7px; color: var(--quiet); opacity: .6; }
-.links a, .take-walk, .return-link { font-size: 15px; color: var(--accent); }
-.links a { padding: 5px 0; display: inline-block; }
+.take-walk, .return-link { font-size: 15px; color: var(--accent); }
 .page a:hover, .page button:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-skip-ink: none; }
 
 .take-walk, .page .return-link { display: inline-block; margin: 14px 0 0; padding: 6px 0; border: 0; background: none; cursor: pointer; font-style: italic; opacity: 1; letter-spacing: 0; }
@@ -232,6 +229,8 @@ html[data-theme='light'] { scrollbar-color: #879a7d #dce3d4; }
 .contents ul { margin-top: 3px !important; }
 .contents p { margin-top: 3px; font-size: 14.5px; line-height: 1.5; color: color-mix(in srgb, var(--ink) 76%, transparent); }
 .contents p a { color: var(--accent); }
+/* A written-out address is set in a plain mono face: the book type's slash and dots read badly in one. */
+.page a.url { font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-size: .86em; letter-spacing: -.01em; }
 .contents ul a { display: block; padding: 3px 0; font-size: 14.5px; line-height: 1.5; color: color-mix(in srgb, var(--ink) 76%, transparent); }
 .end .sprig { margin-bottom: 14px; }
 .walk-hint { font-size: 11px; }
@@ -248,7 +247,7 @@ html[data-theme='light'] { scrollbar-color: #879a7d #dce3d4; }
   .page { --page-pad: 48px; max-width: 660px; margin: 0 auto; }
   .page > * { padding: 34px 0; }
   .page h1, .page h2 { font-size: 17px; }
-  .page p, .links a, .take-walk, .page .return-link { font-size: 16.5px; }
+  .page p, .take-walk, .page .return-link { font-size: 16.5px; }
   .contents h3 { font-size: 16.5px; }
   .contents ul a { font-size: 16px; }
   .contents p { font-size: 16px; }
@@ -269,14 +268,11 @@ html[data-theme='light'] { scrollbar-color: #879a7d #dce3d4; }
 .intro .theme-toggle:focus-visible { border-radius: 50%; outline-offset: 3px; }
 .intro .theme-toggle:active { background: color-mix(in srgb, var(--ink) 22%, transparent); }
 /* Where to find me, as a sentence after Work and Resume; "email" copies the address. */
-.page .elsewhere { margin-top: 12px; }
-.elsewhere a, .intro p a { color: var(--accent); }
+.intro p a { color: var(--accent); }
 /* Copy confirmation: a small toast near the bottom of the screen, away from the text. */
 .toast { position: fixed; z-index: 30; left: 50%; bottom: 28px; translate: -50% 8px; padding: 8px 16px; border-radius: 999px; font-size: 13px; letter-spacing: .02em; color: var(--ink); background: color-mix(in srgb, var(--sky-top) 92%, var(--ink)); box-shadow: 0 6px 20px -8px #0008; opacity: 0; pointer-events: none; transition: opacity .25s, translate .25s; }
 .toast.shown { opacity: 1; translate: -50% 0; }
 @media (max-width: 340px) {
   /* Small phones: a little more room inside the page. */
-  .links li + li::before { padding: 0 5px; }
-  .links a { font-size: 14px; }
   .page { --page-pad: 20px; }
 }

@@ -182,8 +182,4 @@ email.addEventListener('click', event => {
     toastReset = window.setTimeout(() => toast.classList.remove('shown'), 1600);
   }, () => { location.href = email.href; });
 });
-// Work and Resume are deliberately local placeholders in this visual study.
-document.querySelectorAll<HTMLAnchorElement>('[data-placeholder]').forEach(link => {
-  link.addEventListener('click', event => event.preventDefault());
-});
 measure();
